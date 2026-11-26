@@ -12,6 +12,8 @@ FORTUNE = "The bug that hides from you is not cruel; it waits for the question y
 def main():
     assert 1 <= len(FORTUNE) <= 120, f"fortune is {len(FORTUNE)} chars"
     assert "\n" not in FORTUNE
+    assert FORTUNE == FORTUNE.strip(), "fortune must not start/end with whitespace"
+    assert FORTUNE.endswith("."), "fortune must end as one complete sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(FORTUNE)
